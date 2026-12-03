@@ -79,10 +79,12 @@ services:
         # Internal port: 3000
 
     # Personal finance dashboard. Public through NPM (skejsight.engbjerg.com -> skejsight:3000).
-    # Syncs the bank once a day through bankmcp; its state (Enable Banking key and consent) is the
-    # host folder below, mode 700, owned by uid 1000 like the container's node user.
-    # The app does not migrate its schema itself: run `bun run db:migrate` from the repo after a
-    # release that adds a migration.
+    # Syncs the bank once a day (and on "Sync now") through bankmcp; its state (Enable Banking key
+    # and consent) is the host folder below, mode 700, owned by uid 1000 like the container's node user.
+    # From Skejsight PR #15 on, the image migrates the database itself at startup (MIGRATE_ON_START=true
+    # is set in the image; do not set it here) and the skejsight role needs to own the tables, which it
+    # does. Before that image is live, run `bun run db:migrate` from the repo after a release that adds
+    # a migration.
     skejsight:
         image: "ghcr.io/oliverengbjerg/skejsight:latest"
         pull_policy: always
